@@ -6,10 +6,10 @@ router = APIRouter()
 @router.websocket("/ws/tasks")
 async def websocket_endpoint(websocket: WebSocket):
     await manager.connect(websocket)
+
     try:
         while True:
             data = await websocket.receive_text()
-            # Echo received message (optional)
-            await manager.broadcast(f"Client says: {data}")
+            await websocket.send_text(f"Echo: {data}")
     except WebSocketDisconnect:
         manager.disconnect(websocket)
